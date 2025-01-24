@@ -5,7 +5,7 @@ SEC-350
 
 In this lab, submission and lab document linked below, we used syslog as a service to message between computers as well as an easily accessible log of the network. 
 
-First, to begin the set up of the log service, we added ports 514 UDP and TCP to our firewall using ** sudo firewall-cmd --zone=public --add-port=514/TCP(or udp) --permanent **
+First, to begin the set up of the log service, we added ports 514 UDP and TCP to our firewall using **sudo firewall-cmd --zone=public --add-port=514/TCP(or udp) --permanent**
 
 
 Next to receive syslog messages over the ports we just added, we edit the **/etc/rsyslog.conf** file on our log01 box. We add the text to the file and restart the service using **sudo vi /etc/rsyslog.conf** and **sudo systemctl restart rsyslog** respectively. 
