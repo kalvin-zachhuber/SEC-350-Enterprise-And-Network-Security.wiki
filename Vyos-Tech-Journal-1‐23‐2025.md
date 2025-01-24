@@ -3,7 +3,7 @@ Professor Ali
 SEC-350
 1-23-2025
 
-In this lab, linked below to both submission and lab document, we used vyos as our firewall which connects to the SEC-350 (ISP, DMZ, and LAN networks
+In this lab, linked below to both submission and lab document, we used vyos as our firewall which connects to the SEC-350 (ISP), DMZ, and LAN networks
 
 [Submission Document](https://docs.google.com/document/d/1fOzz0_GkBnloUCpeXwPIXVUbhNtD5VFYwp0BSvG_1-A/edit?usp=sharing)
 
