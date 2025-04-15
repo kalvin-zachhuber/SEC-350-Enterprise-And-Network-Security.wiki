@@ -18,11 +18,8 @@ Our goal here is to create a new rule to allow traffic from our WireGaurd servic
 **In Vyos config on EDGE**
 
 `set firewall name WAN-to-DMZ rule 500 action accept`
-
 `set firewall name WAN-to-DMZ rule 500 description "Allows WG from WAN to JUMP on DMZ"`
-
 `set firewall name WAN-to-DMZ rule 500 destination port 51820`
-
 `set firewall name WAN-to-DMZ rule 500 protocol udp`
 
 ### Part 2
