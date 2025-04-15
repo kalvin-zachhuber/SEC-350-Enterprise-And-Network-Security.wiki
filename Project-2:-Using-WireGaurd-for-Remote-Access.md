@@ -16,12 +16,12 @@ In this project, we reconfigure our MGMT and Edge firewalls as well as our jump 
 Our goal here is to create a new rule to allow traffic from our WireGaurd service to go from the WAN to our jump box on the DMZ. UDP port 51820 is the port WireGaurd uses for its connections. 
 
 **In Vyos config on EDGE**
-
-`set firewall name WAN-to-DMZ rule 500 action accept`
-`set firewall name WAN-to-DMZ rule 500 description "Allows WG from WAN to JUMP on DMZ"`
-`set firewall name WAN-to-DMZ rule 500 destination port 51820`
-`set firewall name WAN-to-DMZ rule 500 protocol udp`
-
+```
+set firewall name WAN-to-DMZ rule 500 action accept
+set firewall name WAN-to-DMZ rule 500 description "Allows WG from WAN to JUMP on DMZ"
+set firewall name WAN-to-DMZ rule 500 destination port 51820
+set firewall name WAN-to-DMZ rule 500 protocol udp
+```
 ### Part 2
 
 Next, we need to create a NAT rule that will forward any WireGaurd traffic to our jump machine. The translation address is the IP of our jump box.
