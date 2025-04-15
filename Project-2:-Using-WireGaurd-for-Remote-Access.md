@@ -144,5 +144,5 @@ Now that we have finished modifying the wg0.conf file, we can start our server w
 
 ### Part 7 
 
-Finally, we will test the WG connection on traveler by clicking "activate" on the tunnel we created, you will then see data being sent and received in the GUI. Finally, open RDP and connect to **172.16.200.11**.
+Finally, we will test the WG connection on traveler by clicking "activate" on the tunnel we created, you will then see data being sent and received in the GUI. Finally, open RDP and connect to **172.16.200.11**
 
