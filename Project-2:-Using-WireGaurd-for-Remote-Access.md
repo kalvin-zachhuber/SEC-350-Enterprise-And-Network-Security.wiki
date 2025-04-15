@@ -11,6 +11,8 @@ In this project, we reconfigure our MGMT and Edge firewalls as well as our jump 
 
 ## Initial Firewall Configuration 
 
+### Part 1
+
 Our goal here is to create a new rule to allow traffic from our WireGaurd service to go from the WAN to our jump box on the DMZ. UDP port 51820 is the port WireGaurd uses for its connections. 
 
 **In Vyos config on EDGE**
