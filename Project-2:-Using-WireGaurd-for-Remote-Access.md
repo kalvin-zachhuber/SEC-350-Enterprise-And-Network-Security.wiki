@@ -65,6 +65,84 @@ set firewall name LAN-to-MGMT rule 20 source address '172.16.50.5'
 
 ### Part 1
 
-**
+**On the Jump Machine**
 
-We will be configuring our WireGaurd server on our jump machine, as we are using it as our forwarding box. First install 
+We will be configuring our WireGaurd server on our jump machine, as we are using it as our forwarding box. First install WireGaurd with:
+
+```
+sudo apt update
+sudo apt install wiregaurd-y
+```
+
+### Part 2 
+
+Next, we will create the key pairs needed for remote access, as well as enable IP forwarding.
+
+```
+sudo -i
+cd /etc/wiregaurd/
+umask 077; wg genkey | tee privatekey | wg pubkey > publickey
+sysctl -w net.ipv4.ip_forward=1
+```
+
+We will then send this key to our client machine, we used SCP.
+
+### Part 3 
+
+Next, we will modify the default WireGaurd configuration file to have the following:
+
+```nano wg0.conf```
+
+```
+[Interface]
+Address = 10.124.200.2/32
+ListenPort = 51820
+PrivateKey = <PASTE SERVER PRIVATE KEY FROM LAST STEP>
+SaveConfig = true
+PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+
+[Peer]
+PublicKey = <PASTE CLIENT PUB KEY LATER>
+AllowedIPs = 10.124.200.100/32
+Endpoint = 10.0.17.18:51820
+```
+The endpoint IP here is the IP of our Traveler machine. 
+
+### Part 4 
+
+Now, we will configure our client, or traveler in this case. 
+
+** On traveler**
+
+Navigate to wiregaurd.com/install, and choose the correct OS
+
+### Part 5
+
+After installing wiregaurd, in the GUI, click the dropdown arrow next to "Add Tunnel", and choose "Add Empty Tunnel". This will create our keypair. Copy the public key and save it somewhere relevant, and then send the key to the jump box as it needs to enter the wg0.conf file from earlier. 
+
+Once the key is on the jump machine, enter the following in the wg0.conf file:
+
+```
+[Interface]
+PrivateKey = <CLIENT PRIVATE KEY, GENERATED AUTOMATICALLY>
+ListenPort = 51820
+Address = 10.124.200.100/24
+
+[Peer]
+PublicKey = <PASTE SERVER PUB KEY>
+AllowedIPs = 10.124.200.2/32, 172.16.200.11/32
+Endpoint = 10.0.17.118:51820
+PersistentKeepalive = 60
+```
+
+### Part 6
+
+Now that we have finished modifying the wg0.conf file, we can start our server with:
+
+``` systemctl enable --now wg1quick@wg0 ```
+
+### Part 7 
+
+Finally, we will test the WG connection on traveler by clicking "activate" on the tunnel we created, you will then see data being sent and received in the GUI. Finally, open RDP and connect to **172.16.200.11**.
+
