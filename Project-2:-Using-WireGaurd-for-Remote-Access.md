@@ -113,7 +113,7 @@ The endpoint IP here is the IP of our Traveler machine.
 
 Now, we will configure our client, or traveler in this case. 
 
-** On traveler**
+**On traveler**
 
 Navigate to wiregaurd.com/install, and choose the correct OS
 
