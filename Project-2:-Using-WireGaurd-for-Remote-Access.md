@@ -146,3 +146,12 @@ Now that we have finished modifying the wg0.conf file, we can start our server w
 
 Finally, we will test the WG connection on traveler by clicking "activate" on the tunnel we created, you will then see data being sent and received in the GUI. Finally, open RDP and connect to **172.16.200.11**
 
+# Sources 
+
+***
+
+https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04
+
+https://www.wireguard.com/install/
+
+https://www.cyberciti.biz/faq/ubuntu-20-04-set-up-wireguard-vpn-server/#WireGuard_server_firewall_config 
